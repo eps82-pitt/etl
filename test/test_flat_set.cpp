@@ -1544,5 +1544,32 @@ namespace
       CHECK(data.contains(Key(N5)));
       CHECK(!data.contains(Key(NX)));
     }
+
+    //*************************************************************************
+    TEST_FIXTURE(SetupFixture, test_equal_range_const)
+    {
+      const DataNDC data(initial_data.begin(), initial_data.end());
+
+      auto r = data.equal_range(N5);
+      CHECK(r.first != data.end());
+      CHECK_EQUAL(N5, *r.first);
+      CHECK(r.second != data.end());
+      CHECK_EQUAL(N6, *r.second);
+    }
+
+#if ETL_USING_CPP11
+    //*************************************************************************
+    TEST_FIXTURE(SetupFixture, test_equal_range_const_transparent_comparator)
+    {
+      using ESet = etl::flat_set<NDC, SIZE, etl::less<>>;
+      const ESet data(initial_data.begin(), initial_data.end());
+
+      auto r = data.equal_range(Key(N5));
+      CHECK(r.first != data.end());
+      CHECK_EQUAL(N5, *r.first);
+      CHECK(r.second != data.end());
+      CHECK_EQUAL(N6, *r.second);
+    }
+#endif
   }
 } // namespace

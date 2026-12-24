@@ -892,7 +892,7 @@ namespace etl
     //*********************************************************************
     ETL_OR_STD::pair<const_iterator, const_iterator> equal_range(key_parameter_t key) const
     {
-      return refset_t::upper_bound(key);
+      return refset_t::equal_range(key);
     }
 
 #if ETL_USING_CPP11
@@ -900,7 +900,7 @@ namespace etl
     template <typename K, typename KC = TKeyCompare, etl::enable_if_t<comparator_is_transparent<KC>::value, int> = 0>
     ETL_OR_STD::pair<const_iterator, const_iterator> equal_range(const K& key) const
     {
-      return refset_t::upper_bound(key);
+      return refset_t::equal_range(key);
     }
 #endif
 
