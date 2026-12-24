@@ -611,5 +611,47 @@ namespace
       CHECK_EQUAL(4, queue.front());
       queue.pop();
     }
+
+    //*************************************************************************
+    TEST(test_iqueue_assignment_wrapped_different_capacity)
+    {
+      etl::queue<int, 4> queue1;
+      queue1.push(1);
+      queue1.push(2);
+      queue1.push(3);
+      queue1.push(4);
+      queue1.pop();
+      queue1.pop();
+      queue1.push(5);
+
+      etl::queue<int, 8> queue2;
+      etl::iqueue<int>&  iqueue1 = queue1;
+      etl::iqueue<int>&  iqueue2 = queue2;
+
+      iqueue2 = iqueue1;
+
+      CHECK_EQUAL(3U, queue2.size());
+      CHECK_EQUAL(3, queue2.front());
+      queue2.pop();
+      CHECK_EQUAL(4, queue2.front());
+      queue2.pop();
+      CHECK_EQUAL(5, queue2.front());
+      queue2.pop();
+
+#if ETL_USING_CPP11
+      etl::queue<int, 8> queue3;
+      etl::iqueue<int>&  iqueue3 = queue3;
+
+      iqueue3 = etl::move(iqueue1);
+
+      CHECK_EQUAL(3U, queue3.size());
+      CHECK_EQUAL(3, queue3.front());
+      queue3.pop();
+      CHECK_EQUAL(4, queue3.front());
+      queue3.pop();
+      CHECK_EQUAL(5, queue3.front());
+      queue3.pop();
+#endif
+    }
   }
 } // namespace

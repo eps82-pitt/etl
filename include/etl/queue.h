@@ -536,7 +536,7 @@ namespace etl
       if (&rhs != this)
       {
         clear();
-        move_clone(rhs);
+        move_clone(etl::move(rhs));
       }
 
       return *this;
@@ -557,7 +557,7 @@ namespace etl
       for (size_type i = 0; i < other.size(); ++i)
       {
         push(other.p_buffer[index]);
-        index = (index == (CAPACITY - 1)) ? 0 : index + 1;
+        index = (index == (other.CAPACITY - 1)) ? 0 : index + 1;
       }
     }
 
@@ -574,7 +574,7 @@ namespace etl
       for (size_type i = 0; i < other.size(); ++i)
       {
         push(etl::move(other.p_buffer[index]));
-        index = (index == (CAPACITY - 1)) ? 0 : index + 1;
+        index = (index == (other.CAPACITY - 1)) ? 0 : index + 1;
       }
     }
 #endif
