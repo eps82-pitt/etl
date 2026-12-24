@@ -253,5 +253,21 @@ namespace
       covariance_result = correlation3.get_covariance();
       CHECK_CLOSE(9.17, covariance_result, 0.1);
     }
+
+    //*************************************************************************
+    TEST(test_int32_correlation_calc_no_overflow)
+    {
+      etl::correlation<etl::correlation_type::Population, int32_t, double> c1;
+      c1.add(50000, 50000);
+      c1.add(50002, 50002);
+      CHECK_CLOSE(1.0, c1.get_covariance(), 1e-6);
+      CHECK_CLOSE(1.0, c1.get_correlation(), 1e-6);
+
+      etl::correlation<etl::correlation_type::Population, int32_t, int32_t> c2;
+      c2.add(30000, 30000);
+      c2.add(30002, 30002);
+      CHECK_CLOSE(1.0, c2.get_covariance(), 1e-6);
+      CHECK_CLOSE(1.0, c2.get_correlation(), 1e-6);
+    }
   }
 } // namespace

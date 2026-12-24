@@ -151,5 +151,21 @@ namespace
       variance_result = standard_deviation.get_variance();
       CHECK_CLOSE(9.17, variance_result, 0.1);
     }
+
+    //*************************************************************************
+    TEST(test_int32_standard_deviation_calc_no_overflow)
+    {
+      etl::standard_deviation<etl::standard_deviation_type::Population, int32_t, double> sd1;
+      sd1.add(50000);
+      sd1.add(50002);
+      CHECK_CLOSE(1.0, sd1.get_variance(), 1e-6);
+      CHECK_CLOSE(1.0, sd1.get_standard_deviation(), 1e-6);
+
+      etl::standard_deviation<etl::standard_deviation_type::Population, int32_t, int32_t> sd2;
+      sd2.add(30000);
+      sd2.add(30002);
+      CHECK_CLOSE(1.0, sd2.get_variance(), 1e-6);
+      CHECK_CLOSE(1.0, sd2.get_standard_deviation(), 1e-6);
+    }
   }
 } // namespace

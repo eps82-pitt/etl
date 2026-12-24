@@ -133,5 +133,19 @@ namespace
       variance_result = variance1.get_variance();
       CHECK_CLOSE(9.17, variance_result, 0.1);
     }
+
+    //*************************************************************************
+    TEST(test_int32_variance_calc_no_overflow)
+    {
+      etl::variance<etl::variance_type::Population, int32_t, double> variance1;
+      variance1.add(50000);
+      variance1.add(50002);
+      CHECK_CLOSE(1.0, variance1.get_variance(), 1e-6);
+
+      etl::variance<etl::variance_type::Population, int32_t, int32_t> variance2;
+      variance2.add(30000);
+      variance2.add(30002);
+      CHECK_CLOSE(1.0, variance2.get_variance(), 1e-6);
+    }
   }
 } // namespace

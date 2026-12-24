@@ -132,8 +132,8 @@ namespace etl
     //*********************************
     void add(TInput value)
     {
-      sum_of_squares += TCalc(value * value);
-      sum += TCalc(value);
+      sum_of_squares += calc_t(value) * calc_t(value);
+      sum += calc_t(value);
       ++counter;
       recalculate = true;
     }
@@ -236,7 +236,7 @@ namespace etl
           double n          = double(counter);
           double adjustment = 1.0 / (n * (n - Adjustment));
 
-          double square_of_sum = (sum * sum);
+          double square_of_sum = (double(sum) * double(sum));
 
           variance_value = ((n * sum_of_squares) - square_of_sum) * adjustment;
 
